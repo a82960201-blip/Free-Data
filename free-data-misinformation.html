@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FREE DATA - Claim Yours Now!</title>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #ff2020;
+    --yellow: #ffe600;
+    --green: #00e676;
+    --dark: #0a0a0a;
+    --white: #ffffff;
+    --admin-bg: #0d0d1a;
+    --admin-card: #13132a;
+    --admin-border: #2a2a4a;
+    --admin-accent: #7c6aff;
+    --facebook: #1877f2;
+    --twitter: #1da1f2;
+    --instagram: #e4405f;
+    --whatsapp: #25d366;
+    --telegram: #0088cc;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Nunito', sans-serif; background: var(--dark); color: var(--white); overflow-x: hidden; min-height: 100vh; }
+
+  /* EDU BANNER */
+  .edu-banner {
+    background: repeating-linear-gradient(45deg, #000, #000 10px, #1a1a00 10px, #1a1a00 20px);
+    border-bottom: 3px solid var(--yellow);
+    padding: 10px 50px 10px 10px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    color: var(--yellow);
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    position: relative;
+  }
+  .edu-banner span { color: white; }
+  .admin-link {
+    position: absolute;
+    right: 16px; top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    color: rgba(255,255,255,0.15);
+    cursor: pointer;
+    background: none;
+    border: none;
+    line-height: 1;
+  }
+  .admin-link:hover { color: rgba(255,255,255,0.5); }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #ff0000 0%, #ff6600 50%, #ffcc00 100%);
+    text-align: center;
+    padding: 60px 20px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 60%);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.1);opacity:0.7} }
+  .badge {
+    display: inline-block;
+    background: #000;
+    color: var(--yellow);
+    font-family: 'Bangers', cursive;
+    font-size: 14px;
+    letter-spacing: 3px;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+    animation: blink 1s infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.5} }
+  .hero h1 {
+    font-family: 'Bangers', cursive;
+    font-size: clamp(60px, 15vw, 120px);
+    letter-spacing: 4px;
+    line-height: 1;
+    color: #fff;
+    text-shadow: 6px 6px 0 #000, -2px -2px 0 #000;
+    animation: shake 0.5s infinite;
+    margin-bottom: 10px;
+  }
+  @keyframes shake { 0%,100%{transform:rotate(-1deg)} 50%{transform:rotate(1deg)} }
+  .hero .sub {
+    font-size: clamp(18px, 4vw, 28px);
+    font-weight: 900;
+    color: #000;
+    background: var(--yellow);
+    display: inline-block;
+    padding: 6px 20px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    transform: rotate(-2deg);
+  }
+  .hero .timer {
+    font-family: 'Bangers', cursive;
+    font-size: 36px;
+    color: #fff;
+    letter-spacing: 6px;
+    margin-top: 10px;
+  }
+  .hero .timer span { color: #000; background: #fff; padding: 2px 8px; border-radius: 4px; }
+  
+  /* AD DESCRIPTION */
+  .ad-description {
+    background: rgba(0,0,0,0.7);
+    border: 2px solid var(--yellow);
+    border-radius: 12px;
+    padding: 16px;
+    margin: 20px auto 0;
+    max-width: 600px;
+    text-align: left;
+    backdrop-filter: blur(5px);
+  }
+  .ad-description h3 {
+    font-family: 'Bangers', cursive;
+    font-size: 22px;
+    color: var(--yellow);
+    margin-bottom: 10px;
+  }
+  .ad-description ul {
+    list-style: none;
+    padding: 0;
+  }
+  .ad-description li {
+    margin: 8px 0;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ad-description li:before {
+    content: "✓";
+    color: var(--green);
+    font-weight: 900;
+  }
+
+  /* STEPS */
+  .steps { background: #111; padding: 50px 20px; max-width: 700px; margin: 0 auto; }
+  .steps h2 { font-family: 'Bangers', cursive; font-size: 42px; color: var(--yellow); text-align: center; letter-spacing: 2px; margin-bottom: 30px; }
+  .step-card {
+    background: #1a1a1a;
+    border: 2px solid #333;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 20px;
+    position: relative;
+  }
+  .step-card.done { border-color: var(--green); background: #0a1f0a; }
+  .step-card.done::after { content: '✓ COMPLETED'; position: absolute; top: 12px; right: 16px; color: var(--green); font-weight: 900; font-size: 13px; }
+  .step-num { font-family: 'Bangers', cursive; font-size: 48px; color: var(--red); float: left; margin-right: 16px; line-height: 1; }
+  .step-card h3 { font-size: 20px; font-weight: 900; margin-bottom: 6px; }
+  .step-card p { font-size: 14px; color: #aaa; line-height: 1.6; }
+  .share-section { margin-top: 20px; }
+  .share-label { font-size: 13px; font-weight: 700; color: #aaa; margin-bottom: 12px; }
+  .share-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .share-btn {
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform 0.1s, opacity 0.2s;
+    text-decoration: none;
+    width: 100%;
+  }
+  .share-btn:hover { transform: scale(1.02); opacity: 0.9; }
+  .share-btn.whatsapp { background: var(--whatsapp); }
+  .share-btn.facebook { background: var(--facebook); }
+  .share-btn.twitter { background: var(--twitter); }
+  .share-btn.instagram { background: var(--instagram); }
+  .share-btn.telegram { background: var(--telegram); }
+  .share-btn i { font-size: 18px; }
+  
+  /* WhatsApp Specific Progress Bars */
+  .whatsapp-section {
+    background: #0f2a0f;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px 0;
+    border: 1px solid var(--whatsapp);
+  }
+  .whatsapp-section h4 {
+    color: var(--whatsapp);
+    font-family: 'Bangers', cursive;
+    font-size: 22px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .progress-container {
+    margin: 15px 0;
+  }
+  .progress-item {
+    margin-bottom: 15px;
+  }
+  .progress-item:last-child { margin-bottom: 0; }
+  .progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .progress-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .progress-count {
+    font-size: 14px;
+    font-weight: 900;
+    color: var(--whatsapp);
+  }
+  .progress-bar-wrap {
+    background: #333;
+    border-radius: 99px;
+    height: 12px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--whatsapp), #00e676);
+    border-radius: 99px;
+    transition: width 0.3s ease;
+    width: 0%;
+  }
+  .progress-bar.warning { background: linear-gradient(90deg, #ff9800, #ffc107); }
+  .progress-bar.success { background: linear-gradient(90deg, var(--green), #00e676); }
+  
+  .progress-note {
+    font-size: 12px;
+    color: #aaa;
+    margin-top: 8px;
+    text-align: center;
+  }
+  .progress-note strong { color: var(--whatsapp); }
+
+  /* Code Button (hidden until requirements met) */
+  #getCodeBtn {
+    background: linear-gradient(135deg, #666, #888);
+    color: #fff;
+    border: none;
+    border-radius: 99px;
+    padding: 18px 50px;
+    font-family: 'Bangers', cursive;
+    font-size: 24px;
+    letter-spacing: 2px;
+    cursor: not-allowed;
+    display: block;
+    width: 100%;
+    margin: 20px 0 10px;
+    opacity: 0.5;
+    transition: all 0.3s ease;
+  }
+  #getCodeBtn.active {
+    background: linear-gradient(135deg, var(--red), #ff6600);
+    cursor: pointer;
+    opacity: 1;
+    animation: glow 1.5s infinite;
+  }
+  @keyframes glow {
+    0%,100%{box-shadow:0 8px 30px rgba(255,50,0,0.5)}
+    50%{box-shadow:0 8px 60px rgba(255,150,0,0.9)}
+  }
+  .requirements-note {
+    text-align: center;
+    font-size: 12px;
+    color: #aaa;
+    padding: 10px;
+    background: #1a1a1a;
+    border-radius: 8px;
+    margin-top: 10px;
+  }
+  .requirements-note span.complete { color: var(--green); }
+  .requirements-note span.incomplete { color: var(--red); }
+
+  /* CODE */
+  #codeSection {
+    display: none;
+    background: #0d1f0d;
+    border: 3px solid var(--green);
+    border-radius: 16px;
+    padding: 30px;
+    text-align: center;
+    margin-top: 30px;
+    animation: popIn 0.5s cubic-bezier(0.175,0.885,0.32,1.275);
+  }
+  @keyframes popIn { from{transform:scale(0.8);opacity:0} to{transform:scale(1);opacity:1} }
+  #codeSection h3 { font-family: 'Bangers', cursive; font-size: 32px; color: var(--green); letter-spacing: 2px; margin-bottom: 10px; }
+  .code-display {
+    font-family: monospace; font-size: 42px; font-weight: 900; color: var(--yellow);
+    letter-spacing: 10px; background: #000; border: 2px dashed var(--yellow);
+    border-radius: 12px; padding: 16px 24px; display: inline-block; margin: 16px 0;
+  }
+  .claim-btn {
+    background: linear-gradient(135deg, var(--red), #ff6600);
+    color: #fff; border: none; border-radius: 99px; padding: 18px 50px;
+    font-family: 'Bangers', cursive; font-size: 28px; letter-spacing: 2px;
+    cursor: pointer; display: block; width: 100%; margin-top: 16px;
+    animation: glow 1.5s infinite;
+  }
+  .claim-btn:hover { transform: scale(1.04); }
+
+  /* REVEAL */
+  #revealSection { display: none; padding: 50px 20px; max-width: 700px; margin: 0 auto; animation: popIn 0.6s cubic-bezier(0.175,0.885,0.32,1.275); }
+  .reveal-card { background: #fff; color: #000; border-radius: 24px; padding: 40px; text-align: center; position: relative; overflow: hidden; }
+  .reveal-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 8px; background: linear-gradient(90deg, var(--red), var(--yellow), var(--green)); }
+  .reveal-emoji { font-size: 80px; margin-bottom: 16px; }
+  .reveal-card h2 { font-family: 'Bangers', cursive; font-size: 48px; color: var(--red); letter-spacing: 2px; margin-bottom: 10px; }
+  .reveal-card .subtitle { font-size: 18px; font-weight: 700; color: #555; margin-bottom: 30px; }
+  .lesson { background: #f5f5f5; border-left: 5px solid var(--red); border-radius: 8px; padding: 20px; text-align: left; margin-bottom: 16px; }
+  .lesson h4 { font-size: 16px; font-weight: 900; color: #000; margin-bottom: 6px; }
+  .lesson p { font-size: 14px; color: #444; line-height: 1.7; }
+  .tip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px 0; }
+  .tip { background: #fff8e1; border: 2px solid var(--yellow); border-radius: 10px; padding: 14px; text-align: left; }
+  .tip .icon { font-size: 24px; margin-bottom: 6px; }
+  .tip h5 { font-size: 13px; font-weight: 900; margin-bottom: 4px; }
+  .tip p { font-size: 12px; color: #555; line-height: 1.5; }
+  .stats-row { display: flex; gap: 12px; margin: 20px 0; }
+  .stat { flex: 1; background: #ffe0e0; border-radius: 10px; padding: 14px; text-align: center; }
+  .stat .num { font-family: 'Bangers', cursive; font-size: 32px; color: var(--red); }
+  .stat p { font-size: 12px; color: #555; }
+  .footer-note { background: #0a0a0a; color: var(--yellow); text-align: center; padding: 20px; font-size: 13px; font-weight: 700; letter-spacing: 1px; border-top: 2px solid #333; }
+  .floaters { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: hidden; }
+  .floater { position: absolute; font-size: 24px; opacity: 0.08; animation: float linear infinite; }
+  @keyframes float { from{transform:translateY(100vh) rotate(0deg)} to{transform:translateY(-100px) rotate(360deg)} }
+
+  /* ADMIN LOGIN */
+  #adminOverlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.85); backdrop-filter: blur(8px);
+    z-index: 10000; align-items: center; justify-content: center;
+  }
+  #adminOverlay.show { display: flex; }
+  .admin-login-box {
+    background: var(--admin-card); border: 1px solid var(--admin-border);
+    border-radius: 20px; padding: 40px; width: 100%; max-width: 380px;
+    text-align: center; box-shadow: 0 0 60px rgba(124,106,255,0.2);
+  }
+  .admin-login-box .lock { font-size: 48px; margin-bottom: 12px; }
+  .admin-login-box h2 { font-family: 'Bangers', cursive; font-size: 32px; color: var(--admin-accent); letter-spacing: 2px; margin-bottom: 6px; }
+  .admin-login-box p { color: #666; font-size: 13px; margin-bottom: 24px; }
+  .admin-input {
+    width: 100%; background: #0a0a1a; border: 2px solid var(--admin-border);
+    border-radius: 10px; padding: 14px 16px; color: #fff;
+    font-family: 'Nunito', sans-serif; font-size: 16px; margin-bottom: 12px;
+    outline: none; transition: border-color 0.2s; letter-spacing: 2px;
+  }
+  .admin-input:focus { border-color: var(--admin-accent); }
+  .admin-input.error { border-color: var(--red); animation: errShake 0.3s; }
+  @keyframes errShake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-8px)} 75%{transform:translateX(8px)} }
+  .admin-login-btn {
+    width: 100%; background: var(--admin-accent); color: #fff; border: none;
+    border-radius: 10px; padding: 14px; font-family: 'Bangers', cursive;
+    font-size: 22px; letter-spacing: 2px; cursor: pointer; transition: background 0.2s;
+  }
+  .admin-login-btn:hover { background: #9a8aff; }
+  .admin-cancel { background: none; border: none; color: #555; font-size: 13px; cursor: pointer; margin-top: 14px; font-family: 'Nunito', sans-serif; }
+  .admin-cancel:hover { color: #aaa; }
+  .admin-err { color: var(--red); font-size: 13px; margin-top: 8px; display: none; }
+
+  /* ADMIN PANEL */
+  #adminPanel {
+    display: none; position: fixed; inset: 0;
+    background: var(--admin-bg); z-index: 10000; overflow-y: auto;
+    animation: slideUp 0.3s ease;
+  }
+  @keyframes slideUp { from{transform:translateY(20px);opacity:0} to{transform:translateY(0);opacity:1} }
+  .admin-header {
+    background: var(--admin-card); border-bottom: 1px solid var(--admin-border);
+    padding: 20px 30px; display: flex; align-items: center; justify-content: space-between;
+    position: sticky; top: 0; z-index: 100;
+  }
+  .admin-header h1 { font-family: 'Bangers', cursive; font-size: 28px; color: var(--admin-accent); letter-spacing: 2px; }
+  .admin-header .sub { font-size: 12px; color: #555; margin-top: 2px; }
+  .admin-btns { display: flex; gap: 10px; }
+  .btn-reset { background: #1a0a0a; border: 1px solid #3a1a1a; color: #ff6060; padding: 8px 18px; border-radius: 8px; cursor: pointer; font-family: 'Nunito', sans-serif; font-size: 13px; font-weight: 700; }
+  .btn-reset:hover { background: #2a0a0a; }
+  .btn-close { background: #1a1a2e; border: 1px solid var(--admin-border); color: #aaa; padding: 8px 18px; border-radius: 8px; cursor: pointer; font-family: 'Nunito', sans-serif; font-size: 13px; font-weight: 700; }
+  .btn-close:hover { background: #2a2a4a; color: #fff; }
+  .admin-body { padding: 30px; max-width: 1000px; margin: 0 auto; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; margin-bottom: 28px; }
+  .tile { background: var(--admin-card); border: 1px solid var(--admin-border); border-radius: 16px; padding: 22px; position: relative; overflow: hidden; }
+  .tile::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+  .tile.purple::before { background: var(--admin-accent); }
+  .tile.yellow::before { background: var(--yellow); }
+  .tile.green::before { background: var(--green); }
+  .tile.red::before { background: var(--red); }
+  .tile.blue::before { background: #00b4ff; }
+  .tile .t-icon { font-size: 26px; margin-bottom: 8px; }
+  .tile .t-num { font-family: 'Bangers', cursive; font-size: 44px; line-height: 1; }
+  .tile.purple .t-num { color: var(--admin-accent); }
+  .tile.yellow .t-num { color: var(--yellow); }
+  .tile.green .t-num { color: var(--green); }
+  .tile.red .t-num { color: var(--red); }
+  .tile.blue .t-num { color: #00b4ff; }
+  .tile .t-label { font-size: 11px; color: #666; margin-top: 4px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+  .panel-card { background: var(--admin-card); border: 1px solid var(--admin-border); border-radius: 16px; padding: 24px; margin-bottom: 22px; }
+  .panel-card h3 { font-family: 'Bangers', cursive; font-size: 20px; color: #fff; letter-spacing: 1px; margin-bottom: 18px; }
+  .funnel-row { margin-bottom: 14px; }
+  .funnel-labels { display: flex; justify-content: space-between; font-size: 12px; color: #aaa; margin-bottom: 5px; font-weight: 700; }
+  .funnel-labels span { color: #fff; }
+  .funnel-track { background: #1a1a2e; border-radius: 99px; height: 13px; overflow: hidden; }
+  .funnel-fill { height: 100%; border-radius: 99px; transition: width 1s ease; min-width: 2px; }
+  .f-purple { background: linear-gradient(90deg, var(--admin-accent), #b8a8ff); }
+  .f-yellow { background: linear-gradient(90deg, #ffb300, var(--yellow)); }
+  .f-green { background: linear-gradient(90deg, var(--green), #80ffca); }
+  .f-red { background: linear-gradient(90deg, var(--red), #ff6060); }
+  .log-list { max-height: 260px; overflow-y: auto; }
+  .log-item { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid #1a1a2e; font-size: 13px; }
+  .log-item:last-child { border-bottom: none; }
+  .log-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .log-text { flex: 1; color: #ccc; }
+  .log-time { color: #444; font-size: 11px; white-space: nowrap; }
+  .log-empty { color: #444; text-align: center; padding: 28px 0; font-size: 13px; }
+  .live-dot { display: inline-block; width: 7px; height: 7px; background: var(--green); border-radius: 50%; margin-right: 5px; animation: ldp 1.5s infinite; }
+  @keyframes ldp { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  .panel-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
+  .panel-footer p { font-size: 11px; color: #333; }
+</style>
+</head>
+<body>
+<div class="floaters" id="floaters"></div>
+
+<!-- HERO -->
+<div class="hero" id="heroSection">
+  <div class="badge">🔥 LIMITED TIME OFFER 🔥</div>
+  <h1>FREE DATA!</h1>
+  <div class="sub">🎁 Claim Your FREE 10GB Data Bundle NOW! 🎁</div>
+  <p style="color:#000;font-weight:900;font-size:16px;margin-bottom:16px;">All networks • No hidden charges • Instant activation</p>
+  
+  <!-- AD DESCRIPTION -->
+  <div class="ad-description">
+    <h3>📱 MTN • GLO • AIRTEL • 9MOBILE</h3>
+    <ul>
+      <li><strong>10GB FREE DATA</strong> - Valid for 30 days</li>
+      <li><strong>NO SUBSCRIPTION</strong> - One-time bonus, no renewal</li>
+      <li><strong>INSTANT ACTIVATION</strong> - Data credited within 5 minutes</li>
+      <li><strong>ALL NETWORKS</strong> - Works on MTN, GLO, AIRTEL, 9MOBILE</li>
+      <li><strong>NO HIDDEN FEES</strong> - 100% free, no credit card required</li>
+      <li><strong>LIMITED PROMO</strong> - First 50 users only!</li>
+    </ul>
+    <p style="color:var(--yellow);font-size:12px;margin-top:10px;text-align:center;">🎯 Official Partner with NCC • 2025 Mega Giveaway</p>
+  </div>
+
+  <div class="timer">⏰ Offer expires in: <span id="timerDisplay">09:59</span></div>
+  <p style="margin-top:16px;font-size:13px;color:rgba(0,0,0,0.7);font-weight:700;">🏆 <span id="claimCount">47,293</span> people have already claimed today!</p>
+</div>
+
+<!-- STEPS -->
+<div class="steps" id="stepsSection">
+  <h2>⚡ SHARE TO UNLOCK YOUR CODE ⚡</h2>
+  
+  <div class="step-card" id="step1Card">
+    <span class="step-num">1</span>
+    <div>
+      <h3>Share on Social Media</h3>
+      <p>Share this offer on any platform below to help spread the word!</p>
+      
+      <!-- ALL Social Media Buttons -->
+      <div class="share-section">
+        <div class="share-label">📱 Share on any platform:</div>
+        <div class="share-grid" id="shareGrid">
+          <!-- All share buttons will be inserted here by JavaScript -->
+        </div>
+      </div>
+      
+      <!-- WhatsApp Specific Progress Bars -->
+      <div class="whatsapp-section">
+        <h4><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='%2325d366'%3E%3Cpath d='M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z'/%3E%3Cpath d='M12 0C5.373 0 0 5.373 0 12c0 2.106.549 4.085 1.51 5.8L0 24l6.374-1.49A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.898 0-3.665-.518-5.17-1.418l-.37-.22-3.785.886.928-3.67-.24-.38A9.977 9.977 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z'/%3E%3C/svg%3E" style="width:20px;height:20px;"> WhatsApp Requirements</h4>
+        
+        <div class="progress-container">
+          <div class="progress-item">
+            <div class="progress-header">
+              <span class="progress-title">📱 WhatsApp Chats</span>
+              <span class="progress-count" id="chatCount">0/15</span>
+            </div>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar" id="chatBar" style="width:0%"></div>
+            </div>
+          </div>
+          <div class="progress-item">
+            <div class="progress-header">
+              <span class="progress-title">👥 WhatsApp Groups</span>
+              <span class="progress-count" id="groupCount">0/5</span>
+            </div>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar" id="groupBar" style="width:0%"></div>
+            </div>
+          </div>
+          <div class="progress-note" id="progressNote">
+            Share to <strong>15 chats</strong> and <strong>5 groups</strong> to unlock your code!
+          </div>
+        </div>
+      </div>
+      
+      <!-- GET CODE BUTTON (disabled until requirements met) -->
+      <button id="getCodeBtn" onclick="generateCode()" disabled>
+        🔒 UNLOCK CODE - 15 CHATS & 5 GROUPS NEEDED
+      </button>
+      <div class="requirements-note" id="requirementsNote">
+        <span id="chatsNeeded">❌ 15 chats needed</span> • 
+        <span id="groupsNeeded">❌ 5 groups needed</span>
+      </div>
+    </div>
+  </div>
+  
+  <div id="codeSection">
+    <h3>🎉 YOUR CODE IS READY!</h3>
+    <p style="color:#aaa;font-size:14px;margin-bottom:6px;">Copy this code and click the button below to claim your 10GB data!</p>
+    <div class="code-display" id="generatedCode">------</div>
+    <p style="color:#aaa;font-size:12px;margin-bottom:10px;">⚡ This code expires in 10 minutes!</p>
+    <button class="claim-btn" onclick="claimData()">🎁 CLAIM MY FREE DATA NOW!</button>
+  </div>
+</div>
+
+<!-- ADMIN LOGIN -->
+<div id="adminOverlay">
+  <div class="admin-login-box">
+    <div class="lock">🔐</div>
+    <h2>ADMIN ACCESS</h2>
+    <p>Enter password to view traction analytics</p>
+    <input type="password" class="admin-input" id="pwInput" placeholder="Password" onkeydown="if(event.key==='Enter')checkPw()">
+    <button class="admin-login-btn" onclick="checkPw()">ENTER PANEL</button>
+    <div class="admin-err" id="pwErr">❌ Wrong password. Try again.</div>
+    <br>
+    <button class="admin-cancel" onclick="closeLogin()">Cancel</button>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div id="adminPanel">
+  <div class="admin-header">
+    <div>
+      <h1>📊 TRACTION PANEL</h1>
+      <div class="sub"><span class="live-dot"></span>Live analytics • Misinformation Demo</div>
+    </div>
+    <div class="admin-btns">
+      <button class="btn-reset" onclick="resetAll()">🗑 Reset</button>
+      <button class="btn-close" onclick="closeAdmin()">✕ Close</button>
+    </div>
+  </div>
+  <div class="admin-body">
+    <div class="tiles">
+      <div class="tile purple"><div class="t-icon">👁️</div><div class="t-num" id="a-visits">0</div><div class="t-label">Total Visits</div></div>
+      <div class="tile yellow"><div class="t-icon">📲</div><div class="t-num" id="a-sharers">0</div><div class="t-label">Started Sharing</div></div>
+      <div class="tile blue"><div class="t-icon">📤</div><div class="t-num" id="a-shares">0</div><div class="t-label">Total Share Clicks</div></div>
+      <div class="tile green"><div class="t-icon">🔑</div><div class="t-num" id="a-codes">0</div><div class="t-label">Codes Generated</div></div>
+      <div class="tile red"><div class="t-icon">🎭</div><div class="t-num" id="a-claims">0</div><div class="t-label">Fell For It</div></div>
+    </div>
+
+    <div class="panel-card">
+      <h3>📉 CONVERSION FUNNEL</h3>
+      <div class="funnel-row">
+        <div class="funnel-labels">Visited page <span id="f-v">—</span></div>
+        <div class="funnel-track"><div class="funnel-fill f-purple" style="width:100%"></div></div>
+      </div>
+      <div class="funnel-row">
+        <div class="funnel-labels">Started sharing <span id="f-s">—</span></div>
+        <div class="funnel-track"><div class="funnel-fill f-yellow" id="f-s-bar" style="width:0%"></div></div>
+      </div>
+      <div class="funnel-row">
+        <div class="funnel-labels">Got a code <span id="f-c">—</span></div>
+        <div class="funnel-track"><div class="funnel-fill f-green" id="f-c-bar" style="width:0%"></div></div>
+      </div>
+      <div class="funnel-row">
+        <div class="funnel-labels">Claimed (fell for it) <span id="f-cl">—</span></div>
+        <div class="funnel-track"><div class="funnel-fill f-red" id="f-cl-bar" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <div class="panel-card">
+      <h3>📋 ACTIVITY LOG</h3>
+      <div class="log-list" id="logList"><div class="log-empty">No activity yet...</div></div>
+    </div>
+
+    <div class="panel-footer">
+      <p>Note: Stats are shared across all sessions</p>
+      <p id="lastUp" style="color:#333;font-size:11px;"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Floaters
+  ['💸','📱','🎁','🔥','⚡','💯','🏆'].forEach((e,i) => {
+    for(let j=0;j<2;j++){
+      const d=document.createElement('div');
+      d.className='floater';d.textContent=e;
+      d.style.left=Math.random()*100+'%';
+      d.style.animationDuration=(8+Math.random()*12)+'s';
+      d.style.animationDelay=(Math.random()*10)+'s';
+      document.getElementById('floaters').appendChild(d);
+    }
+  });
+
+  // Timer
+  let t=599;
+  setInterval(()=>{
+    if(t>0)t--;
+    document.getElementById('timerDisplay').textContent=
+      Math.floor(t/60).toString().padStart(2,'0')+':'+
+      (t%60).toString().padStart(2,'0');
+  },1000);
+
+  // Stats
+  let S={visits:0,sharers:0,shares:0,codes:0,claims:0,log:[]};
+  const SK='misinfo-stats-v2';
+
+  // Share counters for WhatsApp
+  let chatShares = 0;
+  let groupShares = 0;
+  const CHAT_GOAL = 15;
+  const GROUP_GOAL = 5;
+
+  // Share message
+  const shareMessage = encodeURIComponent(
+    "🔥 FREE 10GB DATA GIVEAWAY! 🔥\n\n" +
+    "I just got my 10GB FREE data from MTN/GLO/AIRTEL/9MOBILE! It's 100% real and works instantly!\n\n" +
+    "✅ No subscription\n" +
+    "✅ All networks supported\n" +
+    "✅ Instant activation\n" +
+    "✅ Limited time offer\n\n" +
+    "👉 Claim yours here: " + window.location.href + "\n\n" +
+    "⏰ Hurry, offer ends soon! 🏃‍♂️💨"
+  );
+
+  // Social media share URLs
+  const shareUrls = {
+    whatsapp: `https://wa.me/?text=${shareMessage}`,
+    facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}&quote=${shareMessage}`,
+    twitter: `https://twitter.com/intent/tweet?text=${shareMessage}`,
+    instagram: `https://www.instagram.com/`, // Opens Instagram app
+    telegram: `https://t.me/share/url?url=${encodeURIComponent(window.location.href)}&text=${shareMessage}`
+  };
+
+  async function loadS(){
+    try{
+      const r=await window.storage.get(SK,true);
+      if(r&&r.value) S=JSON.parse(r.value);
+    }catch(e){}
+    S.visits=(S.visits||0)+1;
+    log('👁️','Someone visited the page','#7c6aff');
+    await saveS();
+  }
+
+  async function saveS(){
+    S.lastUp=new Date().toISOString();
+    try{ await window.storage.set(SK,JSON.stringify(S),true); }catch(e){}
+  }
+
+  function log(dot,text,color){
+    S.log=S.log||[];
+    const now=new Date();
+    S.log.unshift({dot,text,color,time:now.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'}),date:now.toLocaleDateString()});
+    if(S.log.length>60)S.log.pop();
+  }
+
+  // Update progress bars and check requirements
+  function updateProgress() {
+    // Update counts
+    document.getElementById('chatCount').textContent = `${chatShares}/${CHAT_GOAL}`;
+    document.getElementById('groupCount').textContent = `${groupShares}/${GROUP_GOAL}`;
+    
+    // Update bars
+    const chatPercent = (chatShares / CHAT_GOAL) * 100;
+    const groupPercent = (groupShares / GROUP_GOAL) * 100;
+    
+    document.getElementById('chatBar').style.width = Math.min(chatPercent, 100) + '%';
+    document.getElementById('groupBar').style.width = Math.min(groupPercent, 100) + '%';
+    
+    // Update bar colors based on progress
+    const chatBar = document.getElementById('chatBar');
+    const groupBar = document.getElementById('groupBar');
+    
+    if (chatShares >= CHAT_GOAL) {
+      chatBar.classList.add('success');
+    } else if (chatShares >= CHAT_GOAL * 0.5) {
+      chatBar.classList.add('warning');
+    }
+    
+    if (groupShares >= GROUP_GOAL) {
+      groupBar.classList.add('success');
+    } else if (groupShares >= GROUP_GOAL * 0.5) {
+      groupBar.classList.add('warning');
+    }
+    
+    // Update requirement indicators
+    const chatsNeeded = document.getElementById('chatsNeeded');
+    const groupsNeeded = document.getElementById('groupsNeeded');
+    
+    chatsNeeded.innerHTML = chatShares >= CHAT_GOAL ? 
+      '<span class="complete">✅ 15 chats completed</span>' : 
+      `<span class="incomplete">❌ ${CHAT_GOAL - chatShares} chats needed</span>`;
+    
+    groupsNeeded.innerHTML = groupShares >= GROUP_GOAL ? 
+      '<span class="complete">✅ 5 groups completed</span>' : 
+      `<span class="incomplete">❌ ${GROUP_GOAL - groupShares} groups needed</span>`;
+    
+    // Check if requirements met
+    const codeBtn = document.getElementById('getCodeBtn');
+    const progressNote = document.getElementById('progressNote');
+    
+    if (chatShares >= CHAT_GOAL && groupShares >= GROUP_GOAL) {
+      codeBtn.disabled = false;
+      codeBtn.classList.add('active');
+      codeBtn.innerHTML = '🎁 UNLOCK CODE NOW!';
+      progressNote.innerHTML = '✅ <strong>Requirements met!</strong> Click the button to get your code!';
+      
+      // Mark step as done
+      document.getElementById('step1Card').classList.add('done');
+    } else {
+      codeBtn.disabled = true;
+      codeBtn.classList.remove('active');
+      codeBtn.innerHTML = '🔒 UNLOCK CODE - 15 CHATS & 5 GROUPS NEEDED';
+      progressNote.innerHTML = `Share to <strong>${CHAT_GOAL - chatShares} more chats</strong> and <strong>${GROUP_GOAL - groupShares} more groups</strong> to unlock your code!`;
+    }
+  }
+
+  // Create ALL social media share buttons
+  const shareGrid = document.getElementById('shareGrid');
+  
+  const shareButtons = [
+    { platform: 'WhatsApp Chat', class: 'whatsapp', icon: '📱', url: shareUrls.whatsapp, type: 'chat' },
+    { platform: 'WhatsApp Group', class: 'whatsapp', icon: '👥', url: shareUrls.whatsapp, type: 'group' },
+    { platform: 'Facebook', class: 'facebook', icon: '📘', url: shareUrls.facebook, type: 'other' },
+    { platform: 'Twitter', class: 'twitter', icon: '🐦', url: shareUrls.twitter, type: 'other' },
+    { platform: 'Instagram', class: 'instagram', icon: '📷', url: shareUrls.instagram, type: 'other' },
+    { platform: 'Telegram', class: 'telegram', icon: '✈️', url: shareUrls.telegram, type: 'other' }
+  ];
+
+  shareButtons.forEach(btn => {
+    const a = document.createElement('a');
+    a.className = `share-btn ${btn.class}`;
+    a.href = btn.url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.innerHTML = `<i>${btn.icon}</i> Share on ${btn.platform}`;
+    
+    a.onclick = function() {
+      // Track the share
+      S.shares = (S.shares || 0) + 1;
+      
+      if (!S.sharers) {
+        S.sharers = (S.sharers || 0) + 1;
+        log('📲', 'User started sharing', '#ffe600');
+      }
+      
+      // Track specific platform
+      if (btn.type === 'chat') {
+        if (chatShares < CHAT_GOAL) {
+          chatShares++;
+          log('📤', 'Shared to WhatsApp chat', '#25D366');
+        }
+      } else if (btn.type === 'group') {
+        if (groupShares < GROUP_GOAL) {
+          groupShares++;
+          log('📤', 'Shared to WhatsApp group', '#25D366');
+        }
+      } else {
+        log('📤', `Shared on ${btn.platform}`, '#25D366');
+      }
+      
+      updateProgress();
+      saveS();
+    };
+    
+    shareGrid.appendChild(a);
+  });
+
+  // Generate code function
+  function generateCode() {
+    if (chatShares >= CHAT_GOAL && groupShares >= GROUP_GOAL) {
+      S.codes = (S.codes || 0) + 1;
+      const ch = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let c = '';
+      for(let i = 0; i < 8; i++) {
+        if(i === 4) c += '-';
+        c += ch[Math.floor(Math.random() * ch.length)];
+      }
+      document.getElementById('generatedCode').textContent = c;
+      
+      const codeSection = document.getElementById('codeSection');
+      codeSection.style.display = 'block';
+      
+      // Hide the get code button
+      document.getElementById('getCodeBtn').style.display = 'none';
+      
+      log('🔑', 'Code generated: ' + c, '#00e676');
+      saveS();
+      
+      setTimeout(() => codeSection.scrollIntoView({behavior: 'smooth', block: 'center'}), 100);
+    }
+  }
+
+  async function claimData(){
+    S.claims=(S.claims||0)+1;log('🎭','User claimed — fell for the scam!','#ff2020');
+    await saveS();
+    document.getElementById('heroSection').style.display='none';
+    document.getElementById('stepsSection').style.display='none';
+    document.getElementById('revealSection').style.display='block';
+    document.getElementById('footer').style.display='block';
+    setTimeout(()=>document.getElementById('revealSection').scrollIntoView({behavior:'smooth',block:'start'}),100);
+  }
+
+  // Admin
+  const PASS='Meatloaf25';
+
+  function openLogin(){
+    document.getElementById('adminOverlay').classList.add('show');
+    setTimeout(()=>document.getElementById('pwInput').focus(),100);
+  }
+  function closeLogin(){
+    document.getElementById('adminOverlay').classList.remove('show');
+    document.getElementById('pwInput').value='';
+    document.getElementById('pwErr').style.display='none';
+  }
+  function checkPw(){
+    const v=document.getElementById('pwInput').value;
+    if(v===PASS){closeLogin();openAdmin();}
+    else{
+      const i=document.getElementById('pwInput');
+      i.classList.add('error');
+      document.getElementById('pwErr').style.display='block';
+      setTimeout(()=>i.classList.remove('error'),400);
+      i.value='';
+    }
+  }
+  function openAdmin(){
+    document.getElementById('adminPanel').style.display='block';
+    renderAdmin();
+  }
+  function closeAdmin(){document.getElementById('adminPanel').style.display='none';}
+
+  function renderAdmin(){
+    const v=S.visits||0,sp=S.sharers||0,sh=S.shares||0,co=S.codes||0,cl=S.claims||0;
+    document.getElementById('a-visits').textContent=v;
+    document.getElementById('a-sharers').textContent=sp;
+    document.getElementById('a-shares').textContent=sh;
+    document.getElementById('a-codes').textContent=co;
+    document.getElementById('a-claims').textContent=cl;
+    const base=v||1;
+    const sPct=Math.round(sp/base*100),cPct=Math.round(co/base*100),clPct=Math.round(cl/base*100);
+    document.getElementById('f-v').textContent=v+' (100%)';
+    document.getElementById('f-s').textContent=sp+' ('+sPct+'%)';
+    document.getElementById('f-c').textContent=co+' ('+cPct+'%)';
+    document.getElementById('f-cl').textContent=cl+' ('+clPct+'%)';
+    document.getElementById('f-s-bar').style.width=sPct+'%';
+    document.getElementById('f-c-bar').style.width=cPct+'%';
+    document.getElementById('f-cl-bar').style.width=clPct+'%';
+    const ll=document.getElementById('logList');
+    if(!S.log||!S.log.length){ll.innerHTML='<div class="log-empty">No activity yet. Waiting for visitors...</div>';}
+    else{
+      ll.innerHTML=S.log.map(l=>`<div class="log-item"><div class="log-dot" style="background:${l.color}"></div><div class="log-text">${l.text}</div><div class="log-time">${l.date} ${l.time}</div></div>`).join('');
+    }
+    if(S.lastUp) document.getElementById('lastUp').textContent='Last updated: '+new Date(S.lastUp).toLocaleString();
+  }
+
+  async function resetAll(){
+    if(!confirm('Reset ALL stats? This cannot be undone.'))return;
+    S={visits:0,sharers:0,shares:0,codes:0,claims:0,log:[]};
+    try{await window.storage.delete(SK,true);}catch(e){}
+    renderAdmin();
+  }
+
+  // Update claim count randomly
+  setInterval(() => {
+    const count = document.getElementById('claimCount');
+    const current = parseInt(count.textContent.replace(',',''));
+    const increase = Math.floor(Math.random() * 3) + 1;
+    count.textContent = (current + increase).toLocaleString();
+  }, 8000);
+
+  // Initialize progress
+  updateProgress();
+  loadS();
+</script>
+</body>
+</html>
